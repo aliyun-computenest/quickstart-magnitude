@@ -90,42 +90,9 @@ Models, configuration and the installation identity live in the Docker named vol
 
 CPU-only inference works but is throughput-limited. For NVIDIA acceleration, install the driver and NVIDIA Container Toolkit on the instance yourself, add the GPU section to `/opt/magnitude/docker-compose.yml`, and recreate the container.
 
-## Parameters
-
-| Parameter | Description | Default |
-| --- | --- | --- |
-| VpcOption | NewVPC or ExistingVPC | NewVPC |
-| VpcCidrBlock | CIDR of the new VPC | 192.168.0.0/16 |
-| VSwitchCidrBlock | CIDR of the new vSwitch | 192.168.1.0/24 |
-| EcsInstanceType | ECS instance type (4 vCPU / 8 GiB minimum) | none |
-| InstancePassword | ECS login password | none |
-| PayType | PostPaid or PrePaid | PostPaid |
-| PayPeriodUnit / PayPeriod | Billing cycle unit and length | Month / 1 |
-| ZoneId | Availability zone | none |
-| VpcId / VSwitchId | Existing VPC and vSwitch (ExistingVPC only) | empty |
-
-## Outputs
-
-| Output | Description |
-| --- | --- |
-| magnitude_10100_url | Magnitude URL (port 10100) |
-| NetworkKey | Network access key, shared by the web UI and the API, generated per deployment |
-| QuickStartGuide, ModelDownloadGuide, ApiUsageNote, HardwareNote, DataPersistenceNote, KeyManageNote | Explanatory texts about getting started, model download, API access, hardware, persistence and key management |
-
 ## Security notes
 
 - Every endpoint except `/health` requires the network access key; a missing or wrong key returns 401.
 - The service is exposed on port 10100 of the public IP. Keep the key private and restrict the source IP range in the security group when access is not needed.
 - Model weights are pulled from Hugging Face, so the instance needs outbound access to that site; downloaded models are large, so leave room on the system disk.
 - Releasing the instance deletes the named volume together with it, so back up models and configuration beforehand.
-
-## FAQ
-
-**Chat does not work after signing in?**
-No model has been downloaded yet. Run `docker exec magnitude magnitude models pull "<model id>"` over SSH and retry once it finishes.
-
-**Inference is slow.**
-CPU-only throughput is limited, and the smallest recommended models still need more than 8 GiB of memory. Use a 16 GiB or larger instance, or set up GPU acceleration as described above.
-
-**Lost or want to change the access key?**
-Edit the key in `/opt/magnitude/.env` on the instance and run `docker compose up -d`. Models and configuration in the named volume are unaffected.

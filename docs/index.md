@@ -92,42 +92,9 @@ API Key 直接填服务实例输出中的网络访问密钥，通过 `Authorizat
 
 纯 CPU 可运行但吞吐受限。需要 NVIDIA GPU 加速时，请自行在实例上安装驱动与 NVIDIA Container Toolkit，在 `/opt/magnitude/docker-compose.yml` 中追加 GPU 配置后重建容器。
 
-## 参数说明
-
-| 参数 | 说明 | 默认值 |
-| --- | --- | --- |
-| VpcOption | 网络类型，新建 VPC 或使用已有 VPC | NewVPC |
-| VpcCidrBlock | 新建 VPC 的网段 | 192.168.0.0/16 |
-| VSwitchCidrBlock | 新建交换机的网段 | 192.168.1.0/24 |
-| EcsInstanceType | ECS 实例规格，最低 4 vCPU 8 GiB | 无 |
-| InstancePassword | 实例登录密码 | 无 |
-| PayType | 付费类型 | PostPaid |
-| PayPeriodUnit / PayPeriod | 包年包月的周期单位与时长 | Month / 1 |
-| ZoneId | 可用区 | 无 |
-| VpcId / VSwitchId | 已有 VPC 与交换机 ID（选择已有 VPC 时填写） | 空 |
-
-## 输出说明
-
-| 输出 | 说明 |
-| --- | --- |
-| magnitude_10100_url | Magnitude 访问地址（端口 10100） |
-| NetworkKey | 网络访问密钥，浏览器登录与 API 调用共用，每次部署随机生成 |
-| QuickStartGuide、ModelDownloadGuide、ApiUsageNote、HardwareNote、DataPersistenceNote、KeyManageNote | 上手、模型下载、API 接入、硬件、数据持久化与密钥管理的说明文本 |
-
 ## 安全与使用说明
 
 - 除 `/health` 外的所有接口都要求网络访问密钥，未携带或密钥错误返回 401。
 - 服务通过公网 IP 的 10100 端口对外暴露，请妥善保管网络访问密钥，不需要访问时在安全组中限制来源 IP。
 - 模型权重从 Hugging Face 下载，实例需要能访问境外站点；下载完成的模型体积较大，请预留系统盘空间。
 - 释放服务实例会连同命名卷一起删除，请提前备份需要保留的模型与配置。
-
-## 常见问题
-
-**登录后无法对话或推理？**
-说明尚未下载模型。SSH 登录实例执行 `docker exec magnitude magnitude models pull "<模型ID>"`，下载完成后重试。
-
-**推理速度很慢？**
-纯 CPU 运行吞吐有限，内存低于 8 GiB 时最小的推荐模型也无法加载。建议选用 16 GiB 及以上内存规格，或按上文配置 GPU 加速。
-
-**忘记或想更换网络访问密钥怎么办？**
-SSH 登录实例编辑 `/opt/magnitude/.env` 中的密钥值，执行 `docker compose up -d` 重启容器生效；已下载的模型与配置保存在命名卷中，不受影响。
