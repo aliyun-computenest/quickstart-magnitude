@@ -4,8 +4,6 @@
 
 Magnitude is an open-source local LLM inference engine. It spreads model weights across GPU, RAM and SSD, runs on CPU only, and exposes a browser chat UI plus OpenAI- and Anthropic-compatible APIs. This Compute Nest service runs on a single ECS instance whose custom image already contains the Docker runtime and the `magnitudedev/magnitude:0.3.34` image, so the deployment pulls nothing from an external registry, and all model files stay on the instance.
 
-The service is authenticated. The entry point is port 10100 on the instance's public IP, and the page asks for a **network access key** (`NetworkKey`), which Compute Nest generates randomly per deployment and shows in the instance outputs. The same key is used for the web UI and the API.
-
 ## Deployment
 
 1. Open the service instance creation page, choose the region and zone, and provide the instance type and instance password. You can create a new VPC or reuse an existing VPC and vSwitch. No application parameter is required, because the network access key is generated automatically.
