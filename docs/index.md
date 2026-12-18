@@ -8,9 +8,7 @@ Magnitude 是一款开源的本地大模型推理引擎，可把模型权重分�
 
 ### 部署步骤
 
-1. 打开计算巢服务实例创建页面，选择部署地域与可用区，填写实例规格与实例密码。网络可选择新建 VPC，也可以选择已有的 VPC 与交换机。应用侧无需额外参数，网络访问密钥由系统随机生成。
-
-   [部署链接](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-e7145d07bafb4afc820c)
+1. 单击[部署链接](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-e7145d07bafb4afc820c)，进入服务实例部署界面，根据界面提示，填写参数完成部署。
 
    ![创建服务实例](create-instance.png)
 

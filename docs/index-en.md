@@ -6,9 +6,7 @@ Magnitude is an open-source local LLM inference engine. It spreads model weights
 
 ## Deployment
 
-1. Open the service instance creation page, choose the region and zone, and provide the instance type and instance password. You can create a new VPC or reuse an existing VPC and vSwitch. No application parameter is required, because the network access key is generated automatically.
-
-   [Deploy link](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-e7145d07bafb4afc820c)
+1. Click [Deployment Link](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-e7145d07bafb4afc820c) to enter the service instance deployment page, and fill in the parameters according to the interface prompts to complete the deployment.
 
    ![Create instance](create-instance.png)
 
