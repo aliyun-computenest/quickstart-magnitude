@@ -6,27 +6,6 @@ Magnitude is an open-source local LLM inference engine. It spreads model weights
 
 The service is authenticated. The entry point is port 10100 on the instance's public IP, and the page asks for a **network access key** (`NetworkKey`), which Compute Nest generates randomly per deployment and shows in the instance outputs. The same key is used for the web UI and the API.
 
-## Billing
-
-Deploying this service template itself is free. When you create a service instance you pay for:
-
-- ECS instance type (minimum 4 vCPU / 8 GiB, 16 GiB or more recommended)
-- System disk (fixed 200 GiB ESSD)
-- Public bandwidth (fixed 5 Mbps)
-
-Both pay-as-you-go and subscription billing are supported, and the estimated cost is shown before deployment.
-
-## Required RAM permissions
-
-A RAM user needs the following policies before creating a service instance.
-
-| Policy name | Description |
-| --- | --- |
-| AliyunECSFullAccess | Manage ECS |
-| AliyunVPCFullAccess | Manage VPC |
-| AliyunROSFullAccess | Manage Resource Orchestration Service |
-| AliyunComputeNestUserFullAccess | Manage Compute Nest consumer-side resources |
-
 ## Deployment
 
 1. Open the service instance creation page, choose the region and zone, and provide the instance type and instance password. You can create a new VPC or reuse an existing VPC and vSwitch. No application parameter is required, because the network access key is generated automatically.
@@ -34,17 +13,6 @@ A RAM user needs the following policies before creating a service instance.
    [Deploy link](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-e7145d07bafb4afc820c)
 
    ![Create instance](create-instance.png)
-
-   Available instance types:
-
-   | Instance type | vCPU | Memory |
-   | --- | --- | --- |
-   | ecs.u1-c1m2.xlarge | 4 | 8 GiB |
-   | ecs.e-c1m2.xlarge | 4 | 8 GiB |
-   | ecs.u1-c1m4.xlarge | 4 | 16 GiB |
-   | ecs.e-c1m4.xlarge | 4 | 16 GiB |
-   | ecs.u1-c1m2.2xlarge | 8 | 16 GiB |
-   | ecs.u1-c1m4.2xlarge | 8 | 32 GiB |
 
 2. Review the price and click **Create**.
 
