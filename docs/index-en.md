@@ -59,6 +59,6 @@ CPU-only inference works but is throughput-limited. For NVIDIA acceleration, ins
 ## Security notes
 
 - Every endpoint except `/health` requires the network access key; a missing or wrong key returns 401.
-- The service is exposed on port 10100 of the public IP. Keep the key private and restrict the source IP range in the security group when access is not needed.
-- Model weights are pulled from Hugging Face, so the instance needs outbound access to that site; downloaded models are large, so leave room on the system disk.
+- The service is reachable straight from the public IP, so keep the key private and restrict the source IP range in the security group when access is not needed.
+- Downloaded models are large, so leave enough room on the system disk.
 - Releasing the instance deletes the named volume together with it, so back up models and configuration beforehand.
