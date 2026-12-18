@@ -2,7 +2,7 @@
 
 ## Overview
 
-Magnitude is an open-source local LLM inference engine. It spreads model weights across GPU, RAM and SSD, runs on CPU only, and exposes a browser chat UI plus OpenAI- and Anthropic-compatible APIs. This Compute Nest service runs on a single ECS instance whose custom image already contains the Docker runtime and the `magnitudedev/magnitude:0.3.34` image, so the deployment pulls nothing from an external registry, and all model files stay on the instance.
+Magnitude is an open-source local LLM inference engine. It spreads model weights across GPU, RAM and SSD, runs on CPU only, and exposes a browser chat UI plus OpenAI- and Anthropic-compatible APIs.
 
 ## Deployment
 

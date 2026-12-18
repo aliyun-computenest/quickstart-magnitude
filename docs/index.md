@@ -2,7 +2,7 @@
 
 ## 服务说明
 
-Magnitude 是一款开源的本地大模型推理引擎，可把模型权重分布在 GPU、内存与 SSD 上运行，纯 CPU 也能跑，支持 NVIDIA、AMD、Intel 显卡，并提供浏览器聊天界面与 OpenAI、Anthropic 兼容接口。本计算巢服务采用单机 ECS 部署，ECS 镜像内已预置 Docker 运行环境与 `magnitudedev/magnitude:0.3.34` 镜像，部署阶段不访问任何外部镜像仓库，模型文件与配置全部保存在实例本机。
+Magnitude 是一款开源的本地大模型推理引擎，可把模型权重分布在 GPU、内存与 SSD 上运行，纯 CPU 也能跑，支持 NVIDIA、AMD、Intel 显卡，并提供浏览器聊天界面与 OpenAI、Anthropic 兼容接口。
 
 ## 服务实例部署流程
 
