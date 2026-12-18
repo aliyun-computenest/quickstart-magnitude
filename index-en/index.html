@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="计算巢是阿里云开放给企业应用服务商的服务管理平台。服务商能够在计算巢上发布私有化部署服务，为其客户提供云上软件一键部署的能力；同时也支持全托管模式的服务，赋能服务商托管其客户资源。">
+  <title>English - Aliyun 计算巢 x Magnitude</title>
+
+  <link rel="shortcut icon" href="../img/favicon.ico">
+
+  <link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/pure-min.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  
+
+  
+
+  
+  
+
+  
+    <script src="../search/main.js"></script>
+  
+
+  
+
+  <script src="../js/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-inner">
+        <div class="logo">
+          <img src="./img/logo-2x.png">
+        </div>
+        <div class="nav-list">
+          <ul>
+          
+              <li><a href="#magnitude-community-edition-on-compute-nest">Magnitude Community Edition on Compute Nest</a></li>
+              
+                  <li><a href="#overview">Overview</a></li>
+                  
+              
+                  <li><a href="#deployment">Deployment</a></li>
+                  
+              
+                  <li><a href="#first-use">First use</a></li>
+                  
+                      <li class="li-h3"><a href="#1-download-a-model">1. Download a model</a></li>
+                  
+                      <li class="li-h3"><a href="#2-call-the-api">2. Call the API</a></li>
+                  
+                      <li class="li-h3"><a href="#3-rotate-the-access-key">3. Rotate the access key</a></li>
+                  
+                      <li class="li-h3"><a href="#4-data-persistence">4. Data persistence</a></li>
+                  
+                      <li class="li-h3"><a href="#5-optional-gpu-acceleration">5. Optional GPU acceleration</a></li>
+                  
+              
+                  <li><a href="#security-notes">Security notes</a></li>
+                  
+              
+          
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="content theme-github">
+      
+      <div class="content-inner">        
+        
+        <h1 id="magnitude-community-edition-on-compute-nest">Magnitude Community Edition on Compute Nest</h1>
+<h2 id="overview">Overview</h2>
+<p>Magnitude is an open-source local LLM inference engine. It spreads model weights across GPU, RAM and SSD, runs on CPU only, and exposes a browser chat UI plus OpenAI- and Anthropic-compatible APIs.</p>
+<h2 id="deployment">Deployment</h2>
+<ol>
+<li>Click <a href="https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&amp;ServiceId=service-e7145d07bafb4afc820c">Deployment Link</a> to enter the service instance deployment page, and fill in the parameters according to the interface prompts to complete the deployment.</li>
+</ol>
+<p><img alt="Create instance" src="../create-instance.png" /></p>
+<ol>
+<li>
+<p>Review the price and click <strong>Create</strong>.</p>
+</li>
+<li>
+<p>When the instance is deployed, the <strong>Outputs</strong> section shows <code>magnitude_10100_url</code> and the <code>NetworkKey</code> access key.</p>
+</li>
+</ol>
+<p><img alt="Instance details" src="../service-detail.png" /></p>
+<ol>
+<li>Open <code>http://&lt;public-ip&gt;:10100</code> and sign in with that network access key.</li>
+</ol>
+<p><img alt="Magnitude UI" src="../app.png" /></p>
+<h2 id="first-use">First use</h2>
+<h3 id="1-download-a-model">1. Download a model</h3>
+<p>The image ships the engine only, no weights. Sign in to the instance over SSH and pull a model that fits your hardware:</p>
+<pre><code class="language-bash">docker exec magnitude magnitude models recommend --limit 5
+docker exec magnitude magnitude models pull &quot;&lt;model id&gt;&quot;
+</code></pre>
+<p>Quote the model id. Models come from Hugging Face, so the instance must be able to reach that site; chatting works only after a download finishes.</p>
+<h3 id="2-call-the-api">2. Call the API</h3>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI compatible</td>
+<td><code>http://&lt;public-ip&gt;:10100/inference/v1</code></td>
+</tr>
+<tr>
+<td>Anthropic compatible</td>
+<td><code>http://&lt;public-ip&gt;:10100/inference/anthropic</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use the network access key from the instance outputs as the API key, sent through <code>Authorization: Bearer &lt;key&gt;</code> or <code>x-api-key</code>. <code>/health</code> needs no key.</p>
+<h3 id="3-rotate-the-access-key">3. Rotate the access key</h3>
+<p>The key is injected as an environment variable. To change it, edit <code>/opt/magnitude/.env</code> on the instance and run <code>docker compose up -d</code>. A key must be 16 to 512 printable characters without spaces.</p>
+<h3 id="4-data-persistence">4. Data persistence</h3>
+<p>Models, configuration and the installation identity live in the Docker named volume <code>magnitude_magnitude_data</code>. Restarting or recreating the container keeps them; only <code>docker compose down -v</code> removes the volume. To upgrade, change the image tag in <code>/opt/magnitude/docker-compose.yml</code> and run <code>docker compose up -d</code>.</p>
+<h3 id="5-optional-gpu-acceleration">5. Optional GPU acceleration</h3>
+<p>CPU-only inference works but is throughput-limited. For NVIDIA acceleration, install the driver and NVIDIA Container Toolkit on the instance yourself, add the GPU section to <code>/opt/magnitude/docker-compose.yml</code>, and recreate the container.</p>
+<h2 id="security-notes">Security notes</h2>
+<ul>
+<li>Every endpoint except <code>/health</code> requires the network access key; a missing or wrong key returns 401.</li>
+<li>The service is reachable straight from the public IP, so keep the key private and restrict the source IP range in the security group when access is not needed.</li>
+<li>Downloaded models are large, so leave enough room on the system disk.</li>
+<li>Releasing the instance deletes the named volume together with it, so back up models and configuration beforehand.</li>
+</ul>
+        
+      </div>
+
+      <div class="copyrights">© 2009-2022 Aliyun.com 版权所有</div>
+    </div>
+  </div>
+  
+  <!--
+  MkDocs version      : 1.6.1
+  Docs Build Date UTC : 2026-12-18 08:34:51.132221+00:00
+  -->
+</body>
+</html>

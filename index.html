@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="计算巢是阿里云开放给企业应用服务商的服务管理平台。服务商能够在计算巢上发布私有化部署服务，为其客户提供云上软件一键部署的能力；同时也支持全托管模式的服务，赋能服务商托管其客户资源。">
+  <title>中文 - Aliyun 计算巢 x Magnitude</title>
+
+  <link rel="shortcut icon" href="img/favicon.ico">
+
+  <link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/pure-min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  
+
+  
+
+  
+  
+
+  
+    <script src="search/main.js"></script>
+  
+
+  
+
+  <script src="js/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-inner">
+        <div class="logo">
+          <img src="./img/logo-2x.png">
+        </div>
+        <div class="nav-list">
+          <ul>
+          
+              <li><a href="#magnitude">magnitude社区版计算巢部署文档</a></li>
+              
+                  <li><a href="#_1">服务说明</a></li>
+                  
+              
+                  <li><a href="#_2">服务实例部署流程</a></li>
+                  
+                      <li class="li-h3"><a href="#_3">部署步骤</a></li>
+                  
+              
+                  <li><a href="#_4">首次使用配置</a></li>
+                  
+                      <li class="li-h3"><a href="#1">1. 下载模型</a></li>
+                  
+                      <li class="li-h3"><a href="#2-api">2. 接入 API</a></li>
+                  
+                      <li class="li-h3"><a href="#3">3. 更换网络访问密钥</a></li>
+                  
+                      <li class="li-h3"><a href="#4">4. 数据持久化</a></li>
+                  
+                      <li class="li-h3"><a href="#5-gpu">5. GPU 加速（可选）</a></li>
+                  
+              
+                  <li><a href="#_5">安全与使用说明</a></li>
+                  
+              
+          
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="content theme-github">
+      
+      <div class="content-inner">        
+        
+        <h1 id="magnitude">magnitude社区版计算巢部署文档</h1>
+<h2 id="_1">服务说明</h2>
+<p>Magnitude 是一款开源的本地大模型推理引擎，可把模型权重分布在 GPU、内存与 SSD 上运行，纯 CPU 也能跑，支持 NVIDIA、AMD、Intel 显卡，并提供浏览器聊天界面与 OpenAI、Anthropic 兼容接口。</p>
+<h2 id="_2">服务实例部署流程</h2>
+<h3 id="_3">部署步骤</h3>
+<ol>
+<li>单击<a href="https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&amp;ServiceId=service-e7145d07bafb4afc820c">部署链接</a>，进入服务实例部署界面，根据界面提示，填写参数完成部署。</li>
+</ol>
+<p><img alt="创建服务实例" src="create-instance.png" /></p>
+<ol>
+<li>
+<p>确认询价明细后点击 <strong>下一步：确认订单</strong>，同意服务协议并点击 <strong>立即创建</strong>。</p>
+</li>
+<li>
+<p>等待服务实例部署完成。部署完成后，在服务实例详情页的 <strong>输出</strong> 区域查看 <code>magnitude_10100_url</code> 访问地址和 <code>NetworkKey</code> 网络访问密钥。服务详情页信息如下：</p>
+</li>
+</ol>
+<p><img alt="服务详情" src="service-detail.png" /></p>
+<ol>
+<li>用浏览器打开 <code>http://&lt;实例公网IP&gt;:10100</code>，输入输出中的网络访问密钥登录。</li>
+</ol>
+<p><img alt="Magnitude 界面" src="app.png" /></p>
+<h2 id="_4">首次使用配置</h2>
+<h3 id="1">1. 下载模型</h3>
+<p>镜像只内置推理引擎，不附带任何模型权重。首次使用需 SSH 登录实例，先查看与当前硬件匹配的推荐模型，再下载：</p>
+<pre><code class="language-bash">docker exec magnitude magnitude models recommend --limit 5
+docker exec magnitude magnitude models pull &quot;&lt;模型ID&gt;&quot;
+</code></pre>
+<p>模型 ID 需用引号包裹。模型从 Hugging Face 拉取，请确保实例可访问该站点；下载完成后浏览器界面才能开始对话。</p>
+<h3 id="2-api">2. 接入 API</h3>
+<table>
+<thead>
+<tr>
+<th>兼容协议</th>
+<th>接口地址</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI 兼容</td>
+<td><code>http://&lt;实例公网IP&gt;:10100/inference/v1</code></td>
+</tr>
+<tr>
+<td>Anthropic 兼容</td>
+<td><code>http://&lt;实例公网IP&gt;:10100/inference/anthropic</code></td>
+</tr>
+</tbody>
+</table>
+<p>API Key 直接填服务实例输出中的网络访问密钥，通过 <code>Authorization: Bearer &lt;密钥&gt;</code> 或 <code>x-api-key</code> 头传入。健康检查 <code>/health</code> 无需密钥。</p>
+<h3 id="3">3. 更换网络访问密钥</h3>
+<p>密钥由环境变量注入，如需更换请编辑实例上的 <code>/opt/magnitude/.env</code>，执行 <code>docker compose up -d</code> 重启容器。密钥须为 16 到 512 个不含空格的可打印字符。</p>
+<h3 id="4">4. 数据持久化</h3>
+<p>模型、配置与安装身份保存在 Docker 命名卷 <code>magnitude_magnitude_data</code> 中，重启或重建容器不会丢失；仅 <code>docker compose down -v</code> 会删除该卷。升级时修改 <code>/opt/magnitude/docker-compose.yml</code> 中的镜像 tag 后执行 <code>docker compose up -d</code> 即可。</p>
+<h3 id="5-gpu">5. GPU 加速（可选）</h3>
+<p>纯 CPU 可运行但吞吐受限。需要 NVIDIA GPU 加速时，请自行在实例上安装驱动与 NVIDIA Container Toolkit，在 <code>/opt/magnitude/docker-compose.yml</code> 中追加 GPU 配置后重建容器。</p>
+<h2 id="_5">安全与使用说明</h2>
+<ul>
+<li>除 <code>/health</code> 外的页面与接口都要求网络访问密钥，未携带或密钥错误返回 401。</li>
+<li>服务直接暴露在公网 IP 上，请妥善保管网络访问密钥，不需要访问时在安全组中限制来源 IP。</li>
+<li>下载的模型体积较大，请为系统盘预留足够空间。</li>
+<li>释放服务实例会连同命名卷一起删除，请提前备份需要保留的模型与配置。</li>
+</ul>
+        
+      </div>
+
+      <div class="copyrights">© 2009-2022 Aliyun.com 版权所有</div>
+    </div>
+  </div>
+  
+  <!--
+  MkDocs version      : 1.6.1
+  Docs Build Date UTC : 2026-12-18 08:34:51.124842+00:00
+  -->
+</body>
+</html>
